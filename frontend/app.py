@@ -723,6 +723,7 @@ async def vllm_to_pd2():
             rows.append({
                 "ts": entry.get("ts", "0"),
                 "name": entry.get("name", "0"),
+                "uid": entry.get("uid", "0"),
                 "status": entry.get("status", "0"),
                 "gpu_list": entry.get("gpu_list", "0"),
                 "mem": entry.get("mem", "0"),
@@ -2834,7 +2835,7 @@ def create_app():
                         # vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value=radio_state_val, interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
 
 
-                        vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value="asdfasdf", interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
+                        vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value=radio_state_val, interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]} | {current_vllm["uid"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
 
 
                         vllm_selected.change(
