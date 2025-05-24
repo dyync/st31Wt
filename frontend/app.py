@@ -3209,8 +3209,8 @@ def create_app():
                 
 
 
-        # vllm_timer = gr.Timer(1,active=True)
-        # vllm_timer.tick(vllm_to_pd2, outputs=vllm_dataframe)
+        vllm_timer = gr.Timer(1,active=True)
+        vllm_timer.tick(vllm_to_pd2, outputs=vllm_dataframe)
 
 
         disk_timer = gr.Timer(1,active=True)
