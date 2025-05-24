@@ -3198,8 +3198,8 @@ def create_app():
                 
 
 
-        vllm_timer = gr.Timer(1,active=True)
-        vllm_timer.tick(vllm_to_pd2, outputs=vllm_dataframe)
+        # vllm_timer = gr.Timer(1,active=True)
+        # vllm_timer.tick(vllm_to_pd2, outputs=vllm_dataframe)
 
 
         disk_timer = gr.Timer(1,active=True)
@@ -3217,9 +3217,9 @@ def create_app():
         # gpu_timer.tick(gpu_to_pd, outputs=gpu_dataframe)
         gpu_timer.tick(gpu_to_pd2, outputs=gpu_dataframe)      
           
-        asdf_timer = gr.Timer(1,active=True)
-        # asdf_timer.tick(asdf_to_pd, outputs=asdf_dataframe)
-        asdf_timer.tick(asdf, outputs=kekwq)
+        # asdf_timer = gr.Timer(1,active=True)
+        # # asdf_timer.tick(asdf_to_pd, outputs=asdf_dataframe)
+        # asdf_timer.tick(asdf, outputs=kekwq)
 
         # network_timer = gr.Timer(1,active=True)
         # network_timer.tick(network_to_pd, outputs=[network_dataframe,kekw])
