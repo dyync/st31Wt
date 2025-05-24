@@ -52,7 +52,7 @@ def wait_for_backend(backend_url, timeout=300):
 
 
 
-VLLMS = []
+GLOBAL_VLLMS = []
 
 test_vllms = []
 test_vllms_list_running = []
@@ -694,7 +694,7 @@ disk_to_pd2()
 
 async def vllm_to_pd2():
 
-    global VLLMS
+    global GLOBAL_VLLMS
     rows = []
 
     try:
@@ -736,7 +736,7 @@ async def vllm_to_pd2():
         # print(f'?????@@@222???????????????????????????????????@@@')
         # print(f'??????????222???????????????????????????????????@@')
         df = pd.DataFrame(rows)
-        VLLMS = rows.copy()
+        GLOBAL_VLLMS = rows.copy()
         # print(f'?????@222????????????????????????????????????????@')
         # print(f'?????@222????????????????????????????????????????')
         # print(f'df: {df}')
@@ -1651,22 +1651,30 @@ test_call_get = {
 
 async def selected_vllm_info(selected_radio):
     global res_vllms
+    global GLOBAL_VLLMS
     print(f'~~~~~~ [selected_vllm_info] REDIS_DB_VLLM: {REDIS_DB_VLLM}')
+    print(f'~~~~~~ [selected_vllm_info] res_vllms: {res_vllms}')
+    print(f'~~~~~~ [selected_vllm_info] GLOBAL_VLLMS: {GLOBAL_VLLMS}')
     print(f'~~~~~~ [selected_vllm_info] got selected_radio: {selected_radio}')
+    
+    print(f'~~~~~~ searching for vllm ...')
 
-    req_vllm = {
-        "db_name": REDIS_DB_VLLM,
-        "method": "get",
-        "select": "filter",
-        "filter_key": "container_name",
-        "filter_val": selected_radio,
-    }
+    found_vllm = [vllm for vllm in GLOBAL_VLLMS if vllm["container_name"] == selected_radio]
+    print(f'~~~~~~ found_vllm: {found_vllm}')
+    return f'{found_vllm}', f'{selected_radio}'
+    # req_vllm = {
+    #     "db_name": REDIS_DB_VLLM,
+    #     "method": "get",
+    #     "select": "filter",
+    #     "filter_key": "container_name",
+    #     "filter_val": selected_radio,
+    # }
     
-    res_vllm = await redis_connection(**req_vllm)
-    print(f'~~~~~~ [selected_vllm_info] got res_vllm: {res_vllm}')
-    print(f'~~~~~~ [selected_vllm_info] got res_vllm[0]: {res_vllm[0]}')
+    # res_vllm = await redis_connection(**req_vllm)
+    # print(f'~~~~~~ [selected_vllm_info] got res_vllm: {res_vllm}')
+    # print(f'~~~~~~ [selected_vllm_info] got res_vllm[0]: {res_vllm[0]}')
     
-    return f'{res_vllm}', f'{selected_radio}'
+    # return f'{res_vllm}', f'{selected_radio}'
 
 
 
@@ -2828,8 +2836,8 @@ def create_app():
             with gr.Row():
                 for current_vllm in vllm_list:
                     with gr.Row():
-                        print(f'current_vllm')
-                        print(current_vllm)
+                        # print(f'current_vllm')
+                        # print(current_vllm)
                         
 
                         # vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value=radio_state_val, interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
