@@ -1646,9 +1646,7 @@ test_call_get = {
     "select": "all"
 }
 
-async def get_vllm_list():
-    res_redis = await redis_connection(**test_call_get)
-    return res_redis
+
 
 async def selected_vllm_info(selected_radio):
     global res_vllms
@@ -2526,10 +2524,6 @@ def create_app():
                     return []
                 return vllm_data_json                
                 
-                # vllm = await get_vllm_list()
-                # if not vllm:
-                #     return []
-                # return vllm
             except Exception as e:
                 print(f'[get_vllm] Error {e}')
                 return []
@@ -2837,7 +2831,10 @@ def create_app():
                         print(current_vllm)
                         
 
-                        vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value=radio_state_val, interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
+                        # vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value=radio_state_val, interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
+
+
+                        vllm_selected = gr.Radio([f'{current_vllm["container_name"]}'], value="asdfasdf", interactive=True, label=f' {current_vllm["ts"]} | {current_vllm["mem"]} | {current_vllm["gpu"]}',info=f'{current_vllm["status"]} {current_vllm["ts"]}')
 
 
                         vllm_selected.change(
@@ -2850,7 +2847,7 @@ def create_app():
             selected_vllm_uuid = gr.Textbox(label="selected_vllm_uuid",value=f'nix bla')
         
         #ffffff
-        vllm_radio_timer2 = gr.Timer(5,active=True)
+        vllm_radio_timer2 = gr.Timer(1,active=True)
         vllm_radio_timer2.tick(
             get_vllm,
             None,
